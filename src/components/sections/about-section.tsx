@@ -15,7 +15,7 @@ const stats = [
 const cards = [
   { icon: <IconBriefcase size={22} />, title: "TenzorLLC Co-Founder",                      description: "Co-founded a B2B data company building verified, always-current records on every gym and fitness facility.", accentBorder: "var(--navy-border-sm)", accentBg: "var(--navy-fill-xs)", accentText: "var(--navy)"      },
   { icon: <IconCode size={22} />,      title: "Computer Engineering Student, Rutgers",      description: "Focused on building at the intersection of hardware systems and scalable software.",                         accentBorder: "var(--navy-border-sm)", accentBg: "var(--navy-fill-xs)", accentText: "var(--navy-dark)" },
-  { icon: <IconBulb size={22} />,      title: "UI/UX Lead",                                description: "Lead front-end and user experience development at Tenzor, ensuring high-quality, detail-oriented interfaces.", accentBorder: "var(--sage-border-sm)", accentBg: "var(--sage-fill-sm)", accentText: "var(--sage)"      },
+  { icon: <IconBulb size={22} />,      title: "Data Operations",                           description: "Hand-validate facility contact data at Tenzor, and help automate it with an internal tool to input, sort, and verify records.", accentBorder: "var(--sage-border-sm)", accentBg: "var(--sage-fill-sm)", accentText: "var(--sage)"      },
   { icon: <IconBrandGithub size={22} />, title: "GeodeInc",                                 description: "Personal brand and GitHub identity, representing my independent projects and work outside of Tenzor.",        accentBorder: "var(--sage-border)",    accentBg: "var(--sage-fill-sm)", accentText: "var(--sage)"      },
 ];
 
@@ -114,7 +114,7 @@ export const AboutSection = () => {
               I&apos;m Taylor — co-founder of Tenzor LLC, a B2B data company building an accurate, up-to-date database of gyms and fitness facilities for the companies that sell to them.
             </p>
             <p className="text-lg leading-relaxed" style={{ color: mutedColor }}>
-              I study Computer Engineering at Rutgers and lead front-end and UI/UX at Tenzor, building the dashboards and interfaces customers use to explore our data, with a focus on creating clean, high-quality user experiences.
+              I study Computer Engineering at Rutgers. At Tenzor I work on data operations: validating our data by hand today, and helping build the internal tools that will automate it. Before the pivot, I led front-end and UI/UX on our early software.
             </p>
             <div className="flex flex-wrap gap-2 pt-1">
               {["React", "Next.js", "TypeScript", "Node.js", "Python", "PostgreSQL"].map((s) => (
