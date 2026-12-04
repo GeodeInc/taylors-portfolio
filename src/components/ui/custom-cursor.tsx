@@ -11,7 +11,7 @@ export const CustomCursor = () => {
 
   useEffect(() => {
     // hide on touch devices
-    if (window.matchMedia("(pointer: coarse)").matches) return;
+    if (!window.matchMedia("(any-pointer: fine)").matches) return;
 
     const onMove = (e: MouseEvent) => {
       pos.current = { x: e.clientX, y: e.clientY };

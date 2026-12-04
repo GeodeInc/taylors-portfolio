@@ -5,6 +5,8 @@
 @custom-variant dark (&:is(.dark *));
 /* Full-screen sticky "slide" sections only when every section fits the screen (set by PageLoader) */
 @custom-variant tall (.snap-sections &);
+/* Short desktop screens: free scrolling, but sections still stack over each other (set by PageLoader) */
+@custom-variant stack (.stack-sections &);
 
 @theme inline {
   --color-background: var(--background);

@@ -19,7 +19,7 @@ export const Magnetic = ({
   const [isTouch, setIsTouch] = useState(false);
 
   useEffect(() => {
-    setIsTouch(!window.matchMedia("(hover: hover) and (pointer: fine)").matches);
+    setIsTouch(!window.matchMedia("(any-hover: hover) and (any-pointer: fine)").matches);
   }, []);
 
   const onMove = (e: React.MouseEvent) => {
@@ -69,7 +69,7 @@ export const MagneticGlobal = ({
   const sy = useSpring(y, { stiffness: 200, damping: 18, mass: 0.5 });
 
   useEffect(() => {
-    if (!window.matchMedia("(hover: hover) and (pointer: fine)").matches) return;
+    if (!window.matchMedia("(any-hover: hover) and (any-pointer: fine)").matches) return;
     const onMove = (e: MouseEvent) => {
       if (!ref.current) return;
       const rect = ref.current.getBoundingClientRect();

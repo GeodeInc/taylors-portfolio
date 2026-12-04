@@ -21,13 +21,40 @@ const isSnapViewport = () => document.documentElement.classList.contains(SNAP_CL
 
 function updateSnapMode() {
   const root = document.documentElement;
-  if (window.innerWidth < 768) { root.classList.remove(SNAP_CLASS); return; }
+  // Phones and touch-only tablets: plain scrolling, no snapping or stacking
+  if (window.innerWidth < 768 || !window.matchMedia("(any-pointer: fine)").matches) {
+    root.classList.remove(SNAP_CLASS);
+    applyStacking(Array.from(document.querySelectorAll<HTMLElement>("[data-section]")), false);
+    return;
+  }
   const snapping = root.classList.contains(SNAP_CLASS);
   const sections = Array.from(document.querySelectorAll<HTMLElement>("[data-section]"));
   // In snap mode sections clip their content, so scrollHeight is the real content height
   const tallest = Math.max(0, ...sections.map((el) => (snapping ? el.scrollHeight : el.offsetHeight)));
   const fits = tallest <= window.innerHeight + 2;
   if (fits !== snapping) root.classList.toggle(SNAP_CLASS, fits);
+  applyStacking(sections, !fits);
+}
+
+// Unshifted top of a section (sticky elements report their stuck position, so sum heights instead)
+function staticSectionTop(id: string) {
+  let top = 0;
+  for (const el of Array.from(document.querySelectorAll<HTMLElement>("[data-section]"))) {
+    if (el.dataset.section === id) break;
+    top += el.offsetHeight;
+  }
+  return top;
+}
+
+// When sections are taller than the screen, scroll each one freely, then pin it by its
+// bottom edge so the next section still slides up over it (sticky with a negative top).
+const STACK_CLASS = "stack-sections";
+function applyStacking(sections: HTMLElement[], on: boolean) {
+  const root = document.documentElement;
+  root.classList.toggle(STACK_CLASS, on);
+  for (const el of sections) {
+    el.style.top = on ? `${Math.min(0, window.innerHeight - el.offsetHeight)}px` : "";
+  }
 }
 
 
@@ -193,7 +220,7 @@ function NavTransitionOverlay() {
       // Skip 3D animation for reduced motion or touch devices
       const noAnim =
         window.matchMedia("(prefers-reduced-motion: reduce)").matches ||
-        !window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+        !window.matchMedia("(any-hover: hover) and (any-pointer: fine)").matches;
       if (noAnim) {
         // Async so every nav-transition listener runs before done fires (avoids lock/unlock ordering bugs)
         setTimeout(() => window.dispatchEvent(new Event("nav-transition-done")), 0);
@@ -647,10 +674,22 @@ function ScatteredNav() {
         if (navRef.current) navRef.current.style.transform = "translateY(0px)";
       }
       setOnHero(scrollTop < height * 0.5);
-      const sectionIdx = Math.min(Math.round(scrollTop / height), 4);
-      sectionIdxRef.current = sectionIdx;
-      const found = Object.keys(SECTION_INDEX).find(k => SECTION_INDEX[k] === sectionIdx);
-      setActiveSection(found ?? "home");
+      let found = "home";
+      if (isSnapViewport() || !scrollEl) {
+        const sectionIdx = Math.min(Math.round(scrollTop / height), 4);
+        sectionIdxRef.current = sectionIdx;
+        found = Object.keys(SECTION_INDEX).find(k => SECTION_INDEX[k] === sectionIdx) ?? "home";
+      } else {
+        // Natural-height sections: use real element positions
+        const probe = scrollEl.clientHeight * 0.4;
+        for (const id of Object.keys(SECTION_INDEX)) {
+          const el = scrollEl.querySelector(`[data-section="${id}"]`) as HTMLElement | null;
+          if (el && staticSectionTop(id) - scrollTop <= probe) found = id;
+        }
+        if (scrollTop + scrollEl.clientHeight >= scrollEl.scrollHeight - 2) found = "contact";
+        sectionIdxRef.current = SECTION_INDEX[found] ?? 0;
+      }
+      setActiveSection(found);
     };
     onScroll();
     const target = scrollEl ?? window;
@@ -668,7 +707,7 @@ function ScatteredNav() {
     closePreviewsRef.current?.();
     const scrollEl = document.querySelector("main") as HTMLElement | null;
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const isTouch = !window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+    const isTouch = !window.matchMedia("(any-hover: hover) and (any-pointer: fine)").matches;
 
     if (id === "projects" && activeSection !== "projects") {
       if (!spillPlayedThisLoad && !reduced && !isTouch) {
@@ -687,10 +726,9 @@ function ScatteredNav() {
 
     setTimeout(() => {
       if (!scrollEl) return;
-      const sectionEl = document.querySelector(`[data-section="${id}"]`) as HTMLElement | null;
-      const targetTop = isSnapViewport() || !sectionEl
+      const targetTop = isSnapViewport()
         ? SECTION_INDEX[id] * scrollEl.clientHeight
-        : sectionEl.offsetTop;
+        : staticSectionTop(id);
       if (id === "projects" && doSpillRef.current) {
         doSpillRef.current = false;
         // Slow eased scroll; dispatch spill with real positions once scroll finishes
