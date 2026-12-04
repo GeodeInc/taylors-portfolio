@@ -544,15 +544,7 @@ export const HeroSection = () => {
 function useWordCycler(words: string[], displayMs = 2000, revealDelayMs = 80) {
   const [idx, setIdx] = React.useState(0);
   const [encryptOut, setEncryptOut] = React.useState(false);
-  const [ready, setReady] = React.useState(
-    () => typeof sessionStorage !== "undefined" && sessionStorage.getItem("intro-played") === "1"
-  );
-  React.useEffect(() => {
-    if (ready) return;
-    const handler = () => setReady(true);
-    window.addEventListener("intro-done", handler);
-    return () => window.removeEventListener("intro-done", handler);
-  }, [ready]);
+  const ready = true;
   // Re-runs whenever idx changes (new word) — waits for reveal + display time, then encrypts out
   React.useEffect(() => {
     if (!ready) return;

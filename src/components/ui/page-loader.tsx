@@ -1,6 +1,5 @@
 "use client";
 
-import dynamic from "next/dynamic";
 import { AnimatePresence, MotionConfig, motion, useAnimation } from "framer-motion";
 import React, { useEffect, useRef, useState } from "react";
 import type { ReactNode } from "react";
@@ -15,7 +14,6 @@ import { SkillsSection } from "@/components/sections/skills-section";
 import { ProjectsSection } from "@/components/sections/projects-section";
 import { ContactSection } from "@/components/sections/contact-section";
 
-const WormholeCanvas = dynamic(() => import("./wormhole-canvas"), { ssr: false });
 
 // Module-level flag — resets on every hard refresh (page load), persists across client-side navigation
 let spillPlayedThisLoad = false;
@@ -1077,54 +1075,15 @@ function MobileNav() {
   );
 }
 
-// ─── Loader ───────────────────────────────────────────────────────────────────
+// ─── Page shell (intro loader removed) ───────────────────────────────────────
 export function PageLoader({ children }: { children?: ReactNode }) {
-  const [show,  setShow]  = useState(true);
-  const [phase, setPhase] = useState<"wormhole" | "done">("wormhole");
-  const rafRef    = useRef<number>(0);
-  const startRef  = useRef<number>(0);
-  const darkBgRef = useRef<HTMLDivElement>(null);
-
-  useEffect(() => {
-    if (sessionStorage.getItem("intro-played")) {
-      setShow(false);
-    } else {
-      sessionStorage.setItem("intro-played", "1");
-    }
-  }, []);
-
-  const handleDone = () => {
-    setPhase("done");
-    window.dispatchEvent(new Event("intro-done"));
-  };
-
   return (
     <>
       {children}
-
-      {show && (
-        <AnimatePresence>
-          {phase !== "done" && (
-            <motion.div
-              className="fixed inset-0 z-[9999] overflow-hidden pointer-events-none"
-              exit={{ opacity: 0 }}
-              transition={{ duration: 0 }}
-            >
-              <div ref={darkBgRef} className="absolute inset-0" style={{ backgroundColor: "#000005" }} />
-              <WormholeCanvas onDone={handleDone} startRef={startRef} rafRef={rafRef} darkBgRef={darkBgRef} />
-            </motion.div>
-          )}
-        </AnimatePresence>
-      )}
-
-      {(!show || phase === "done") && (
-        <>
-          <ScatteredNav />
-          <MobileNav />
-          <NavTransitionOverlay />
-          <SpillOverlay />
-        </>
-      )}
+      <ScatteredNav />
+      <MobileNav />
+      <NavTransitionOverlay />
+      <SpillOverlay />
     </>
   );
 }
