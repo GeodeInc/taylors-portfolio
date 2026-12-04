@@ -14,6 +14,9 @@ import { SkillsSection } from "@/components/sections/skills-section";
 import { ProjectsSection } from "@/components/sections/projects-section";
 import { ContactSection } from "@/components/sections/contact-section";
 
+// Matches the `tall` variant in globals.css: full-screen snapping sections only when they fit
+const isSnapViewport = () => window.innerWidth >= 768 && window.innerHeight >= 720;
+
 
 // Module-level flag — resets on every hard refresh (page load), persists across client-side navigation
 let spillPlayedThisLoad = false;
@@ -549,7 +552,7 @@ function ScatteredNav() {
     let rafId = 0;
 
     const step = (deltaY: number) => {
-      if (window.innerWidth < 768) return false; // natural scroll on mobile
+      if (!isSnapViewport()) return false; // natural scroll on mobile and short screens
       const now = performance.now();
       const sinceLast = now - lastWheelRef.current;
       lastWheelRef.current = now;
@@ -594,7 +597,7 @@ function ScatteredNav() {
 
     // Keep the page aligned to a section boundary when the viewport is resized
     const onResize = () => {
-      if (window.innerWidth < 768 || navLockRef.current) return;
+      if (!isSnapViewport() || navLockRef.current) return;
       scrollEl.scrollTo({ top: sectionIdxRef.current * scrollEl.clientHeight });
     };
 
@@ -671,7 +674,10 @@ function ScatteredNav() {
 
     setTimeout(() => {
       if (!scrollEl) return;
-      const targetTop = SECTION_INDEX[id] * scrollEl.clientHeight;
+      const sectionEl = document.querySelector(`[data-section="${id}"]`) as HTMLElement | null;
+      const targetTop = isSnapViewport() || !sectionEl
+        ? SECTION_INDEX[id] * scrollEl.clientHeight
+        : sectionEl.offsetTop;
       if (id === "projects" && doSpillRef.current) {
         doSpillRef.current = false;
         // Slow eased scroll; dispatch spill with real positions once scroll finishes
