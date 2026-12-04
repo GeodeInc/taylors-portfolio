@@ -179,7 +179,7 @@ export const HeatTransferHeader = () => (
 const projects = [
   {
     title: "Tenzorllc.com",
-    description: "Tenzor LLC is a B2B data aggregation company I co-founded with a small team of developers. We collect data from scattered sources, clean and standardize it, and deliver it to businesses as structured datasets and dashboards they can act on.\nTenzor started as a software freelancing studio building custom tools, including our gym POS prototype, before we pivoted to data aggregation, where we saw a bigger opportunity. I lead UI/UX and front-end development, designing and building the interfaces clients use to explore their data.",
+    description: "Tenzor LLC is a B2B data company I co-founded with a small team. Our product, Tenzor Solutions, is a master database of gyms and fitness facilities: one verified record per facility, covering ownership, pricing, technology, amenities, programs and more, kept current as things change. Customers are companies that sell to gyms, like software vendors, equipment makers, insurers and franchise brands, and they get the data as CSV, an API or a dashboard.\nTenzor started as a software studio building custom tools, including our gym POS prototype. Working with gyms showed us how scattered and outdated data on the industry was, so we pivoted to aggregating it. I lead UI/UX and front-end development.",
     icon: <TenzorSmallIcon />,
     tags: ["React","Next.js","TypeScript","Tailwind CSS","Framer Motion","Node.js","Data","2025-Present"],
     className: "col-span-1",

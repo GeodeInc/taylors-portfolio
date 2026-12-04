@@ -51,7 +51,7 @@ export function ResumeModal({ open, onClose }: { open: boolean; onClose: () => v
               <div className="flex items-center gap-2">
                 <a href="/resume.pdf" download="Taylor_Houghtaling_Resume.pdf"
                   className="inline-flex items-center gap-1.5 rounded-full border border-white/15 px-3 py-1.5 text-xs hover:bg-white/5">
-                  <IconDownload size={14} /> PDF
+                  <IconDownload size={14} /> Download
                 </a>
                 <button onClick={onClose} aria-label="Close resume"
                   className="rounded-full p-1.5 text-neutral-400 hover:bg-white/5 hover:text-white">
