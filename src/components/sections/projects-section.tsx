@@ -179,9 +179,9 @@ export const HeatTransferHeader = () => (
 const projects = [
   {
     title: "Tenzorllc.com",
-    description: "Tenzor LLC is a software freelancing startup I co-founded alongside a team of developers. We operate end-to-end — from client scoping to final delivery — with each team member owning a distinct part of the product.\nMy role spans both design and implementation: I lead the UI/UX process, shaping how users experience everything we build, and take those designs all the way through to code. Founding Tenzor has given me hands-on experience across the full product lifecycle — from concept to shipped software.",
+    description: "Tenzor LLC is a B2B data aggregation company I co-founded with a small team of developers. We collect data from scattered sources, clean and standardize it, and deliver it to businesses as structured datasets and dashboards they can act on.\nTenzor started as a software freelancing studio building custom tools, including our gym POS prototype, before we pivoted to data aggregation, where we saw a bigger opportunity. I lead UI/UX and front-end development, designing and building the interfaces clients use to explore their data.",
     icon: <TenzorSmallIcon />,
-    tags: ["React","Next.js","TypeScript","Tailwind CSS","Framer Motion","Node.js","2025-Present"],
+    tags: ["React","Next.js","TypeScript","Tailwind CSS","Framer Motion","Node.js","Data","2025-Present"],
     className: "col-span-1",
     badge: "Founder",
     header: (

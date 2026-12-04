@@ -3,6 +3,7 @@ import { motion, useInView } from "framer-motion";
 import { useRef, useState, useEffect } from "react";
 import { IconCode, IconRocket, IconBulb, IconBrandGithub, IconBriefcase, IconUsers } from "@tabler/icons-react";
 import { TiltCard } from "@/components/ui/tilt-card";
+import { ResumeModal } from "@/components/ui/resume-modal";
 import { useTheme } from "@/contexts/theme-context";
 
 const stats = [
@@ -12,7 +13,7 @@ const stats = [
 ];
 
 const cards = [
-  { icon: <IconBriefcase size={22} />, title: "TenzorLLC Co-Founder",                      description: "Co-founded a software development company delivering web applications and operational tools for businesses.", accentBorder: "var(--navy-border-sm)", accentBg: "var(--navy-fill-xs)", accentText: "var(--navy)"      },
+  { icon: <IconBriefcase size={22} />, title: "TenzorLLC Co-Founder",                      description: "Co-founded a B2B data aggregation company that unifies scattered business data into clean, structured datasets and insights.", accentBorder: "var(--navy-border-sm)", accentBg: "var(--navy-fill-xs)", accentText: "var(--navy)"      },
   { icon: <IconCode size={22} />,      title: "Computer Engineering Student, Rutgers",      description: "Focused on building at the intersection of hardware systems and scalable software.",                         accentBorder: "var(--navy-border-sm)", accentBg: "var(--navy-fill-xs)", accentText: "var(--navy-dark)" },
   { icon: <IconBulb size={22} />,      title: "UI/UX Lead",                                description: "Lead front-end and user experience development at Tenzor, ensuring high-quality, detail-oriented interfaces.", accentBorder: "var(--sage-border-sm)", accentBg: "var(--sage-fill-sm)", accentText: "var(--sage)"      },
   { icon: <IconBrandGithub size={22} />, title: "GeodeInc",                                 description: "Personal brand and GitHub identity, representing my independent projects and work outside of Tenzor.",        accentBorder: "var(--sage-border)",    accentBg: "var(--sage-fill-sm)", accentText: "var(--sage)"      },
@@ -56,6 +57,7 @@ function StatCard({ stat, isInView }: { stat: typeof stats[number]; isInView: bo
 }
 
 export const AboutSection = () => {
+  const [resumeOpen, setResumeOpen] = useState(false);
   const ref = useRef(null);
   const isInView = useInView(ref, { once: true, margin: "-100px" });
   const { theme } = useTheme();
@@ -109,10 +111,10 @@ export const AboutSection = () => {
             ─────────────────────────────────────────────────────────────────── */}
 
             <p className="text-lg leading-relaxed" style={{ color: bodyColor }}>
-              I&apos;m Taylor — co-founder of Tenzor LLC, where we build custom web apps, POS systems, and tools for real businesses.
+              I&apos;m Taylor — co-founder of Tenzor LLC, a B2B data aggregation company that collects and organizes business data from many sources into clean, usable datasets for companies.
             </p>
             <p className="text-lg leading-relaxed" style={{ color: mutedColor }}>
-              I study Computer Engineering at Rutgers and lead front-end and UI/UX at Tenzor, focusing on creating clean, high-quality user experiences.
+              I study Computer Engineering at Rutgers and lead front-end and UI/UX at Tenzor, building the dashboards and interfaces our clients use, with a focus on creating clean, high-quality user experiences.
             </p>
             <div className="flex flex-wrap gap-2 pt-1">
               {["React", "Next.js", "TypeScript", "Node.js", "Python", "PostgreSQL"].map((s) => (
@@ -122,13 +124,14 @@ export const AboutSection = () => {
                 </span>
               ))}
             </div>
-            <motion.a href="/resume.pdf" download="Taylor_Houghtaling_Resume.pdf"
+            <motion.button type="button" onClick={() => setResumeOpen(true)}
               whileHover={{ scale: 1.05, filter: "brightness(1.1)" }} whileTap={{ scale: 0.97 }}
-              className="mt-1 inline-flex w-fit items-center gap-2 rounded-full border px-6 py-2.5 text-sm font-medium transition-all"
+              className="mt-1 inline-flex w-fit items-center gap-2 rounded-full border px-6 py-2.5 text-sm font-medium transition-all cursor-pointer"
               style={{ borderColor: "var(--navy-border)", backgroundColor: "var(--navy-fill-sm)", color: "var(--navy)" }}>
               <IconBriefcase size={16} />
-              Download Resume
-            </motion.a>
+              View Resume
+            </motion.button>
+            <ResumeModal open={resumeOpen} onClose={() => setResumeOpen(false)} />
           </motion.div>
 
           <div className="grid grid-cols-2 gap-2 md:gap-4">
