@@ -74,7 +74,6 @@ export const ContactSection = () => {
 
   const socialBorder = isLight ? "rgba(0,0,0,0.07)" : "rgba(255,255,255,0.05)";
   const socialBg     = isLight ? "rgba(0,0,0,0.02)" : "rgba(255,255,255,0.02)";
-  const footerBorder = isLight ? "rgba(0,0,0,0.07)" : "rgba(255,255,255,0.04)";
 
   return (
     <section id="contact" className="relative bg-black py-8 lg:py-16 overflow-hidden min-h-screen flex flex-col justify-center">
@@ -197,11 +196,6 @@ export const ContactSection = () => {
 
       </div>
 
-      <div className="relative z-10 mt-8 md:mt-24 border-t pt-6 md:pt-8 text-center" style={{ borderColor: footerBorder }}>
-        <p className="text-sm text-neutral-700">
-          © 2025 Taylor Houghtaling. Built with Next.js, Framer Motion & Tailwind CSS.
-        </p>
-      </div>
     </section>
   );
 };
