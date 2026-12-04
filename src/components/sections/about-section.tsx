@@ -104,7 +104,7 @@ export const AboutSection = () => {
                 style={{ border: `1px solid ${tagBorder}` }}
               />
               <p className="text-lg leading-relaxed" style={{ color: bodyColor }}>
-                I&apos;m Taylor &mdash; front-end lead and co-founder of Tenzor LLC,
+                I&apos;m Taylor &mdash; co-founder of Tenzor LLC, where I work on data operations,
                 and a Computer Engineering student at Rutgers University.
               </p>
             </div>
