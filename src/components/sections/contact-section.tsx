@@ -95,7 +95,7 @@ export const ContactSection = () => {
             <form onSubmit={handleSubmit} noValidate className="space-y-4">
               {(["name", "email"] as const).map((key) => (
                 <div key={key}>
-                  <label className="mb-2 block text-sm font-medium text-neutral-500 capitalize">{key}</label>
+                  <label className="mb-2 block text-sm font-medium text-neutral-500">{key === "email" ? "Email" : "Name"}</label>
                   <input
                     type={key === "email" ? "email" : "text"}
                     value={form[key]}

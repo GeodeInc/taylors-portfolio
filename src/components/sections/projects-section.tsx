@@ -183,7 +183,7 @@ const projects = [
     icon: <TenzorSmallIcon />,
     tags: ["React","Next.js","TypeScript","Tailwind CSS","Framer Motion","Node.js","Data","2025-Present"],
     className: "col-span-1",
-    badge: "Founder",
+    badge: "Co-Founder",
     header: (
       <div className="flex h-full w-full items-center justify-center overflow-hidden rounded-xl relative"
         style={{ background: "linear-gradient(160deg, #1c2a3a 0%, #0d1520 100%)" }}>
@@ -206,7 +206,7 @@ const projects = [
     link: "https://tenzorllc.com",
   },
   {
-    title: "TenzorPOS — POS & CRM Prototype",
+    title: "TenzorPOS — Gym POS & CRM",
     description: "Front-end prototypes for a gym point-of-sale and CRM platform: a staff web app and a member mobile app. As co-founder and front-end/UX lead, I designed and built dashboards, POS checkout, member management, an SMS builder, and a mobile app with class booking and a Face ID–locked wallet.\nTenzor later pivoted from gym software to data aggregation, so the POS was shelved at the prototype stage.",
     icon: <IconBuildingStore size={20} />,
     tags: ["React","Next.js","TypeScript","Tailwind CSS","Framer Motion","Mobile","2025-2026"],
@@ -216,13 +216,14 @@ const projects = [
     link: "/projects/tenzor",
   },
   {
-    title: "Color Pallette Generator",
+    title: "Color Palette Generator",
     description: "A browser-based color palette tool built with vanilla JavaScript. Generates cohesive 5-color palettes using the OKLCH perceptual color space and a randomized harmony engine — choosing between shades, analogous, and tonal shift structures on each generation.\nColors are mathematically balanced across lightness and chroma so every palette is immediately usable for UI design, branding, or interior work. Palettes are shareable via URL hash, individual hex codes are click-to-copy, and colors can be locked while the rest regenerate.",
     icon: <IconBrain size={20} />,
     tags: ["HTML","JavaScript","CSS","2022"],
     className: "col-span-1",
     header: <ColorPaletteHeader />,
     link: "https://geodeinc.github.io/colorgenerator",
+    repo: "https://github.com/GeodeInc/color-palette-generator",
   },
   {
     title: "Heat Transfer Dashboard",
@@ -233,6 +234,7 @@ const projects = [
     badge: "Research",
     header: <HeatTransferHeader />,
     link: "/heat-transfer/",
+    repo: "https://github.com/GeodeInc/heat-transfer-dashboard",
   },
 ];
 
@@ -417,15 +419,28 @@ export const ProjectsSection = () => {
                       </h3>
                       <p className="text-neutral-400 text-sm mt-1">{active.description}</p>
                     </div>
-                    <a
-                      href={active.link}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="ml-4 shrink-0 px-4 py-2 text-sm rounded-full font-medium border text-white"
-                      style={{ borderColor: "var(--navy-border)", backgroundColor: "var(--navy-fill-sm)" }}
-                    >
-                      Visit
-                    </a>
+                    <div className="ml-4 flex shrink-0 flex-col gap-2">
+                      <a
+                        href={active.link}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="px-4 py-2 text-center text-sm rounded-full font-medium border text-white"
+                        style={{ borderColor: "var(--navy-border)", backgroundColor: "var(--navy-fill-sm)" }}
+                      >
+                        Visit
+                      </a>
+                      {"repo" in active && active.repo && (
+                        <a
+                          href={active.repo}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex items-center justify-center gap-1.5 px-4 py-2 text-sm rounded-full font-medium border text-white"
+                          style={{ borderColor: "var(--navy-border)" }}
+                        >
+                          <IconBrandGithub size={14} /> Code
+                        </a>
+                      )}
+                    </div>
                   </div>
                   <div className="flex flex-wrap gap-1.5 mt-4">
                     {active.tags.map((tag) => (
