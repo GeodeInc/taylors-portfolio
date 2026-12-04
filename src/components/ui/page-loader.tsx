@@ -14,8 +14,21 @@ import { SkillsSection } from "@/components/sections/skills-section";
 import { ProjectsSection } from "@/components/sections/projects-section";
 import { ContactSection } from "@/components/sections/contact-section";
 
-// Matches the `tall` variant in globals.css: full-screen snapping sections only when they fit
-const isSnapViewport = () => window.innerWidth >= 768 && window.innerHeight >= 720;
+// Full-screen snapping sections only when every section fits the viewport.
+// PageLoader toggles the class; the `tall` variant in globals.css reads it.
+const SNAP_CLASS = "snap-sections";
+const isSnapViewport = () => document.documentElement.classList.contains(SNAP_CLASS);
+
+function updateSnapMode() {
+  const root = document.documentElement;
+  if (window.innerWidth < 768) { root.classList.remove(SNAP_CLASS); return; }
+  const snapping = root.classList.contains(SNAP_CLASS);
+  const sections = Array.from(document.querySelectorAll<HTMLElement>("[data-section]"));
+  // In snap mode sections clip their content, so scrollHeight is the real content height
+  const tallest = Math.max(0, ...sections.map((el) => (snapping ? el.scrollHeight : el.offsetHeight)));
+  const fits = tallest <= window.innerHeight + 2;
+  if (fits !== snapping) root.classList.toggle(SNAP_CLASS, fits);
+}
 
 
 // Module-level flag — resets on every hard refresh (page load), persists across client-side navigation
@@ -1083,6 +1096,15 @@ function MobileNav() {
 
 // ─── Page shell (intro loader removed) ───────────────────────────────────────
 export function PageLoader({ children }: { children?: ReactNode }) {
+  useEffect(() => {
+    let t: ReturnType<typeof setTimeout>;
+    const check = () => { clearTimeout(t); t = setTimeout(updateSnapMode, 150); };
+    updateSnapMode();
+    document.fonts?.ready.then(updateSnapMode);
+    window.addEventListener("resize", check);
+    return () => { clearTimeout(t); window.removeEventListener("resize", check); };
+  }, []);
+
   return (
     <>
       {children}
