@@ -6,18 +6,16 @@ import { InfiniteMovingCards } from "@/components/aceternity/infinite-moving-car
 import {
   IconBrandReact, IconBrandNextjs, IconBrandTypescript, IconBrandNodejs,
   IconBrandPython, IconBrandDocker, IconBrandGit,
-  IconBrandTailwind, IconDatabase, IconBrandJavascript,
-  IconBrandHtml5, IconBrandCss3, IconChartBar,
+  IconBrandTailwind, IconDatabase, IconBrandFramerMotion,
+  IconBrandHtml5, IconBrandCss3,
 } from "@tabler/icons-react";
 
 const row1 = [
   { name: "React",        icon: <IconBrandReact />,       color: "var(--navy)"      },
   { name: "Next.js",      icon: <IconBrandNextjs />,      color: "#ffffff"          },
   { name: "TypeScript",   icon: <IconBrandTypescript />,  color: "var(--navy-dark)" },
-  { name: "JavaScript",   icon: <IconBrandJavascript />,  color: "var(--navy)"      },
   { name: "Tailwind CSS", icon: <IconBrandTailwind />,    color: "var(--navy)"      },
-  { name: "Recharts",     icon: <IconChartBar />,         color: "var(--sage)"      },
-  { name: "Framer",       icon: <span>✦</span>,           color: "var(--navy-dark)" },
+  { name: "Framer Motion", icon: <IconBrandFramerMotion />,           color: "var(--navy-dark)" },
 ];
 const row2 = [
   { name: "HTML",       icon: <IconBrandHtml5 />,   color: "var(--navy)"      },
@@ -47,12 +45,12 @@ const categories = [
   {
     label: "Backend",
     color: "var(--sage)",
-    skills: ["Node.js", "Python", "PostgreSQL", "REST APIs", "Prisma"],
+    skills: ["Node.js", "Python", "PostgreSQL", "REST APIs"],
   },
   {
     label: "DevOps",
     color: "var(--navy-dark)",
-    skills: ["Docker", "Git", "GitHub Actions", "Vercel", "Linux"],
+    skills: ["Docker", "Git", "Linux"],
   },
 ];
 

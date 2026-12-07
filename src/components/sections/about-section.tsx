@@ -13,7 +13,7 @@ const stats = [
 ];
 
 const cards = [
-  { icon: <IconBriefcase size={22} />, title: "TenzorLLC Co-Founder",                      description: "Co-founded a B2B data company building verified, always-current records on every gym and fitness facility.", accentBorder: "var(--navy-border-sm)", accentBg: "var(--navy-fill-xs)", accentText: "var(--navy)"      },
+  { icon: <IconBriefcase size={22} />, title: "Tenzor LLC Co-Founder",                      description: "Co-founded a B2B data company building verified, always-current records on every gym and fitness facility.", accentBorder: "var(--navy-border-sm)", accentBg: "var(--navy-fill-xs)", accentText: "var(--navy)"      },
   { icon: <IconCode size={22} />,      title: "Computer Engineering Student, Rutgers",      description: "Focused on building at the intersection of hardware systems and scalable software.",                         accentBorder: "var(--navy-border-sm)", accentBg: "var(--navy-fill-xs)", accentText: "var(--navy-dark)" },
   { icon: <IconBulb size={22} />,      title: "Data Operations",                           description: "Hand-validate facility contact data at Tenzor, and help automate it with an internal tool to input, sort, and verify records.", accentBorder: "var(--sage-border-sm)", accentBg: "var(--sage-fill-sm)", accentText: "var(--sage)"      },
   { icon: <IconBrandGithub size={22} />, title: "GeodeInc",                                 description: "Personal brand and GitHub identity, representing my independent projects and work outside of Tenzor.",        accentBorder: "var(--sage-border)",    accentBg: "var(--sage-fill-sm)", accentText: "var(--sage)"      },

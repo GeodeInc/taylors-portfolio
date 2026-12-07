@@ -520,7 +520,7 @@ export const HeroSection = () => {
   }, []);
 
   // Shared word — both layers receive the same string so EncryptedText decodes in sync
-  const WORDS = ["Co-Founder of TenzorLLC", "Data Operations @ Tenzor", "Front-End & UI/UX Developer", "Computer Engineering @ Rutgers"];
+  const WORDS = ["Co-Founder of Tenzor LLC", "Data Operations @ Tenzor", "Front-End & UI/UX Developer", "Computer Engineering @ Rutgers"];
   const { word: twText, encryptOut, onEncryptComplete } = useWordCycler(WORDS);
 
   return (

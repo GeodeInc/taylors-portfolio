@@ -178,10 +178,10 @@ export const HeatTransferHeader = () => (
 
 const projects = [
   {
-    title: "Tenzorllc.com",
-    description: "Tenzor LLC is a B2B data company I co-founded with a small team. Our product, Tenzor Solutions, is a master database of gyms and fitness facilities: one verified record per facility, covering ownership, pricing, technology, amenities, programs and more, kept current as things change. Customers are companies that sell to gyms, like software vendors, equipment makers, insurers and franchise brands, and they get the data as CSV, an API or a dashboard.\nTenzor started as a software studio building custom tools, including our gym POS prototype. Working with gyms showed us how scattered and outdated data on the industry was, so we pivoted to aggregating it. I led UI/UX and front-end development on our early software. Today I work on data operations, validating records by hand and helping build an internal tool to automate how we input, sort, and verify data.",
+    title: "Tenzor LLC",
+    description: "Tenzor LLC is a B2B data company I co-founded. Our product, Tenzor Solutions, is a master database of gyms and fitness facilities, built for the companies that sell to them.\nWe started as a software studio and pivoted to data after seeing how scattered and outdated gym data was. I now work on data operations, validating records and helping build the internal tools that automate it.",
     icon: <TenzorSmallIcon />,
-    tags: ["React","Next.js","TypeScript","Tailwind CSS","Framer Motion","Node.js","Data","2025-Present"],
+    tags: ["Next.js","TypeScript","Prisma","Supabase","Data","2025-Present"],
     className: "col-span-1",
     badge: "Co-Founder",
     header: (
@@ -209,7 +209,7 @@ const projects = [
     title: "TenzorPOS — Gym POS & CRM",
     description: "Front-end prototypes for a gym point-of-sale and CRM platform: a staff web app and a member mobile app. As co-founder and front-end/UX lead, I designed and built dashboards, POS checkout, member management, an SMS builder, and a mobile app with class booking and a Face ID–locked wallet.\nTenzor later pivoted from gym software to data aggregation, so the POS was shelved at the prototype stage.",
     icon: <IconBuildingStore size={20} />,
-    tags: ["React","Next.js","TypeScript","Tailwind CSS","Framer Motion","Mobile","2025-2026"],
+    tags: ["React","Next.js","TypeScript","Tailwind CSS","Framer Motion","Recharts","GitHub Actions","Vercel","Mobile","2025-2026"],
     className: "col-span-1",
     badge: "Prototype",
     header: <POSHeader />,
@@ -227,7 +227,7 @@ const projects = [
   },
   {
     title: "Heat Transfer Dashboard",
-    description: "A full-stack thermal analysis tool that processes FLIR infrared images entirely in the browser — no server required. Upload a thermal image, build a material stack (hotplate → air), and the app extracts a per-row temperature profile via the Canvas API, then runs a 1-D steady-state Fourier conduction model across every layer.\n\nKey engineering features: per-layer thermal resistance, uncertainty propagation (1σ) from the steady-state index, Stefan-Boltzmann emissivity correction, multi-frame averaging with per-row standard deviation for uncertainty bands, temperature-dependent k(T) correction, contact resistance detection, and a lateral heat-loss warning. Run history is persisted to localStorage and any two runs can be selected for side-by-side comparison with overlaid temperature profiles. Exports full results to CSV and PDF (with chart capture via html2canvas + jsPDF).\n\nAlgorithm ported from custom MATLAB scripts (HeatGraph.m + QCalcAndError.m) built for a university heat-transfer lab.",
+    description: "A browser-based thermal analysis tool that processes FLIR infrared images entirely in the browser — no server required. Upload a thermal image, build a material stack (hotplate → air), and the app extracts a per-row temperature profile via the Canvas API, then runs a 1-D steady-state Fourier conduction model across every layer.\n\nKey engineering features: per-layer thermal resistance, uncertainty propagation (1σ) from the steady-state index, Stefan-Boltzmann emissivity correction, multi-frame averaging with per-row standard deviation for uncertainty bands, temperature-dependent k(T) correction, contact resistance detection, and a lateral heat-loss warning. Run history is persisted to localStorage and any two runs can be selected for side-by-side comparison with overlaid temperature profiles. Exports full results to CSV and PDF (with chart capture via html2canvas + jsPDF).\n\nAlgorithm ported from custom MATLAB scripts (HeatGraph.m + QCalcAndError.m) built for a university heat-transfer lab.",
     icon: <IconFlame size={20} />,
     tags: ["Next.js 14","TypeScript","Canvas API","Recharts","jsPDF","Physics","2025"],
     className: "col-span-1",
