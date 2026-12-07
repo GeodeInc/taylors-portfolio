@@ -179,6 +179,7 @@ export const HeatTransferHeader = () => (
 const projects = [
   {
     title: "Tenzor LLC",
+    learned: "A product needs a real market. Talking to gyms showed us the data was the bigger opportunity, and that good data takes discipline: a blank field beats a wrong one.",
     description: "Tenzor LLC is a B2B data company I co-founded. Our product, Tenzor Solutions, is a master database of gyms and fitness facilities, built for the companies that sell to them.\nWe started as a software studio and pivoted to data after seeing how scattered and outdated gym data was. I now work on data operations, validating records and helping build the internal tools that automate it.",
     icon: <TenzorSmallIcon />,
     tags: ["Next.js","TypeScript","Prisma","Supabase","Data","2025-Present"],
@@ -207,6 +208,7 @@ const projects = [
   },
   {
     title: "TenzorPOS — Gym POS & CRM",
+    learned: "Designing one product across web and mobile with a shared visual system, and shaping UX for two very different users: busy front-desk staff and gym members.",
     description: "Front-end prototypes for a gym point-of-sale and CRM platform: a staff web app and a member mobile app. As co-founder and front-end/UX lead, I designed and built dashboards, POS checkout, member management, an SMS builder, and a mobile app with class booking and a Face ID–locked wallet.\nTenzor later pivoted from gym software to data aggregation, so the POS was shelved at the prototype stage.",
     icon: <IconBuildingStore size={20} />,
     tags: ["React","Next.js","TypeScript","Tailwind CSS","Framer Motion","Recharts","GitHub Actions","Vercel","Mobile","2025-2026"],
@@ -217,6 +219,7 @@ const projects = [
   },
   {
     title: "Color Palette Generator",
+    learned: "Perceptual color spaces like OKLCH keep lightness and contrast consistent in a way RGB and HSL can't, which made the palettes reliably usable.",
     description: "A browser-based color palette tool built with vanilla JavaScript. Generates cohesive 5-color palettes using the OKLCH perceptual color space and a randomized harmony engine — choosing between shades, analogous, and tonal shift structures on each generation.\nColors are mathematically balanced across lightness and chroma so every palette is immediately usable for UI design, branding, or interior work. Palettes are shareable via URL hash, individual hex codes are click-to-copy, and colors can be locked while the rest regenerate.",
     icon: <IconBrain size={20} />,
     tags: ["HTML","JavaScript","CSS","2022"],
@@ -227,7 +230,8 @@ const projects = [
   },
   {
     title: "Heat Transfer Dashboard",
-    description: "A browser-based thermal analysis tool that processes FLIR infrared images entirely in the browser — no server required. Upload a thermal image, build a material stack (hotplate → air), and the app extracts a per-row temperature profile via the Canvas API, then runs a 1-D steady-state Fourier conduction model across every layer.\n\nKey engineering features: per-layer thermal resistance, uncertainty propagation (1σ) from the steady-state index, Stefan-Boltzmann emissivity correction, multi-frame averaging with per-row standard deviation for uncertainty bands, temperature-dependent k(T) correction, contact resistance detection, and a lateral heat-loss warning. Run history is persisted to localStorage and any two runs can be selected for side-by-side comparison with overlaid temperature profiles. Exports full results to CSV and PDF (with chart capture via html2canvas + jsPDF).\n\nAlgorithm ported from custom MATLAB scripts (HeatGraph.m + QCalcAndError.m) built for a university heat-transfer lab.",
+    learned: "Porting lab MATLAB code to the browser, and how propagating uncertainty changes what a measurement actually tells you.",
+    description: "Built for an engineering design class, where our team measured heat flow through stacks of materials (acrylic, PVC, pine, aluminum, copper, steel) on a hotplate with a FLIR thermal camera. The analysis started as MATLAB scripts; I pushed to give it a web interface so anyone could upload a thermal image and see results without MATLAB.\nThe app estimates a temperature profile from the image, then applies a 1-D steady-state Fourier conduction model to report heat flow, flux, thermal resistance and contact resistance for each layer, plus a steady-state index showing how well the layers agree. It runs entirely in the browser and exports results to CSV and PDF. Temperatures are estimated from image brightness, so results are best for comparing materials rather than as precise measurements.",
     icon: <IconFlame size={20} />,
     tags: ["Next.js 14","TypeScript","Canvas API","Recharts","jsPDF","Physics","2025"],
     className: "col-span-1",
@@ -418,6 +422,12 @@ export const ProjectsSection = () => {
                         )}
                       </h3>
                       <p className="text-neutral-400 text-sm mt-1">{active.description}</p>
+                      {"learned" in active && active.learned && (
+                        <p className="text-sm mt-3 leading-relaxed" style={{ color: tagColor }}>
+                          <span className="font-semibold" style={{ color: headingColor }}>What I learned: </span>
+                          {active.learned}
+                        </p>
+                      )}
                     </div>
                     <div className="ml-4 flex shrink-0 flex-col gap-2">
                       <a

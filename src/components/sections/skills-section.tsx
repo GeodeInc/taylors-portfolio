@@ -7,7 +7,7 @@ import {
   IconBrandReact, IconBrandNextjs, IconBrandTypescript, IconBrandNodejs,
   IconBrandPython, IconBrandDocker, IconBrandGit,
   IconBrandTailwind, IconDatabase, IconBrandFramerMotion,
-  IconBrandHtml5, IconBrandCss3,
+  IconBrandHtml5, IconBrandCss3, IconCertificate,
 } from "@tabler/icons-react";
 
 const row1 = [
@@ -52,6 +52,13 @@ const categories = [
     color: "var(--navy-dark)",
     skills: ["Docker", "Git", "Linux"],
   },
+];
+
+const certifications = [
+  { name: "IT Specialist — Cybersecurity", issuer: "Certiport" },
+  { name: "IT Specialist — HTML and CSS",  issuer: "Certiport" },
+  { name: "IT Specialist — JavaScript",    issuer: "Certiport" },
+  { name: "Introduction to Sketching",     issuer: "Onshape" },
 ];
 
 export const SkillsSection = () => {
@@ -124,6 +131,36 @@ export const SkillsSection = () => {
             </motion.div>
           ))}
         </div>
+
+        <motion.div
+          initial={{ opacity: 0, y: 24 }}
+          animate={isInView ? { opacity: 1, y: 0 } : {}}
+          transition={{ duration: 0.5, delay: 0.75, ease: [0.22, 1, 0.36, 1] }}
+          className="mt-3 md:mt-4 rounded-2xl border p-5 overflow-hidden relative"
+          style={{ borderColor: cardBorder, backgroundColor: cardBg }}
+        >
+          <div className="absolute top-0 left-0 right-0 h-[2px]" style={{ background: "var(--sage)", opacity: 0.7 }} />
+          <div className="mb-3 flex items-center justify-between">
+            <div className="text-xs font-semibold uppercase tracking-widest" style={{ color: "var(--sage)", fontFamily: "var(--font-sub)" }}>
+              Certifications
+            </div>
+            <div className="text-xs tabular-nums" style={{ color: "var(--sage)", opacity: 0.5, fontFamily: "var(--font-sub)" }}>
+              {certifications.length}
+            </div>
+          </div>
+          <div className="grid grid-cols-1 gap-2 sm:grid-cols-2 lg:grid-cols-4">
+            {certifications.map((c) => (
+              <div key={c.name} className="flex items-center gap-2.5 rounded-xl px-3 py-2.5"
+                style={{ backgroundColor: tagBg, border: `1px solid ${tagBorder}` }}>
+                <IconCertificate size={18} style={{ color: "var(--sage)" }} className="shrink-0" />
+                <div className="min-w-0">
+                  <div className="text-sm leading-tight" style={{ color: tagColor ?? "rgb(229 229 229)" }}>{c.name}</div>
+                  <div className="text-xs text-neutral-500">{c.issuer}</div>
+                </div>
+              </div>
+            ))}
+          </div>
+        </motion.div>
 
       </div>
     </section>

@@ -1,7 +1,7 @@
 "use client";
 import { motion, useInView } from "framer-motion";
 import { useRef, useState, useEffect } from "react";
-import { IconCode, IconRocket, IconBulb, IconBrandGithub, IconBriefcase, IconUsers } from "@tabler/icons-react";
+import { IconCode, IconRocket, IconBulb, IconBrandGithub, IconBriefcase, IconUsers, IconTent, IconBarbell } from "@tabler/icons-react";
 import { TiltCard } from "@/components/ui/tilt-card";
 import { ResumeModal } from "@/components/ui/resume-modal";
 import { useTheme } from "@/contexts/theme-context";
@@ -17,6 +17,8 @@ const cards = [
   { icon: <IconCode size={22} />,      title: "Computer Engineering Student, Rutgers",      description: "Focused on building at the intersection of hardware systems and scalable software.",                         accentBorder: "var(--navy-border-sm)", accentBg: "var(--navy-fill-xs)", accentText: "var(--navy-dark)" },
   { icon: <IconBulb size={22} />,      title: "Data Operations",                           description: "Hand-validate facility contact data at Tenzor, and help automate it with an internal tool to input, sort, and verify records.", accentBorder: "var(--sage-border-sm)", accentBg: "var(--sage-fill-sm)", accentText: "var(--sage)"      },
   { icon: <IconBrandGithub size={22} />, title: "GeodeInc",                                 description: "Personal brand and GitHub identity, representing my independent projects and work outside of Tenzor.",        accentBorder: "var(--sage-border)",    accentBg: "var(--sage-fill-sm)", accentText: "var(--sage)"      },
+  { icon: <IconTent size={22} />,      title: "Structural Crew, Petrosh's Big Top",         description: "Since 2023, installing and inspecting tents and load-bearing event structures, assessing sites and keeping every setup safe and on time.", accentBorder: "var(--navy-border-sm)", accentBg: "var(--navy-fill-xs)", accentText: "var(--navy-dark)" },
+  { icon: <IconBarbell size={22} />,   title: "In the Gym",                                description: "Regular in the gym myself, which gives me a firsthand view of the fitness industry Tenzor builds data for.", accentBorder: "var(--sage-border)",    accentBg: "var(--sage-fill-sm)", accentText: "var(--sage)"      },
 ];
 
 function useCountUp(end: number, isInView: boolean, duration = 1200) {
@@ -115,6 +117,12 @@ export const AboutSection = () => {
             </p>
             <p className="text-lg leading-relaxed" style={{ color: mutedColor }}>
               I study Computer Engineering at Rutgers. At Tenzor I work on data operations: validating our data by hand today, and helping build the internal tools that will automate it. Before the pivot, I led front-end and UI/UX on our early software.
+            </p>
+            <p className="text-lg leading-relaxed" style={{ color: mutedColor }}>
+              <span style={{ color: bodyColor }} className="font-medium">Where I&apos;m headed:</span>{" "}
+              growing Tenzor into a name people in the fitness industry recognize. I&apos;m flexible about my role,
+              whether that&apos;s data, product, sales or engineering, as long as it moves the company forward.
+              Down the road, I&apos;d like to bring the POS back on top of our data and keep using my skills to bring in revenue.
             </p>
             <div className="flex flex-wrap gap-2 pt-1">
               {["React", "Next.js", "TypeScript", "Node.js", "Python", "PostgreSQL"].map((s) => (
