@@ -7,9 +7,9 @@ import { ResumeModal } from "@/components/ui/resume-modal";
 import { useTheme } from "@/contexts/theme-context";
 
 const stats = [
-  { label: "Years Experience",   end: 4,  suffix: "+", icon: <IconBriefcase size={20} /> },
-  { label: "Projects Delivered", end: 4,  suffix: "",  icon: <IconRocket size={20} /> },
-  { label: "Technologies",       end: 15, suffix: "+", icon: <IconUsers size={20} /> },
+  { label: "Years Coding",       end: 6,  suffix: "",  icon: <IconCode size={20} /> },
+  { label: "Projects Built",     end: 4,  suffix: "",  icon: <IconRocket size={20} /> },
+  { label: "Technologies",       end: 14, suffix: "", icon: <IconUsers size={20} /> },
 ];
 
 const cards = [
