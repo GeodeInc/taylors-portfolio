@@ -225,7 +225,7 @@ const projects = [
     tags: ["HTML","JavaScript","CSS","2022"],
     className: "col-span-1",
     header: <ColorPaletteHeader />,
-    link: "https://geodeinc.github.io/colorgenerator",
+    link: "https://geodeinc.github.io/color-palette-generator/",
     repo: "https://github.com/GeodeInc/color-palette-generator",
   },
   {
