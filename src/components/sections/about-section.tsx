@@ -122,7 +122,7 @@ export const AboutSection = () => {
               <span style={{ color: bodyColor }} className="font-medium">Where I&apos;m headed:</span>{" "}
               growing Tenzor into a name people in the fitness industry recognize. I&apos;m flexible about my role,
               whether that&apos;s data, product, sales or engineering, as long as it moves the company forward.
-              Down the road, I&apos;d like to bring the POS back on top of our data and keep using my skills to bring in revenue.
+              Down the road, I want to keep creating useful datasets and software and use my skills to bring in revenue.
             </p>
             <div className="flex flex-wrap gap-2 pt-1">
               {["React", "Next.js", "TypeScript", "Node.js", "Python", "PostgreSQL"].map((s) => (
