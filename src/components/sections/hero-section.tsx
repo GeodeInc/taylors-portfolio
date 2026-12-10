@@ -158,7 +158,7 @@ const HeroLayer = ({ isLight, canvasRef, canvasOpacity = 1, text, encryptOut, on
 
       <div className="relative z-10 mx-auto flex min-h-screen w-full max-w-7xl flex-col items-center justify-center px-4 md:px-6 py-20 md:py-32 text-center">
 
-        {/* Available for work pill */}
+        {/* Open to connect pill */}
         <motion.div {...mo} transition={{ ...mo.transition, delay: 0 }} className="mb-3 md:mb-6">
           <span className="inline-flex items-center gap-2 rounded-full border px-4 py-1.5 text-sm font-medium"
             style={{
@@ -175,7 +175,7 @@ const HeroLayer = ({ isLight, canvasRef, canvasOpacity = 1, text, encryptOut, on
               <span className="relative inline-flex h-2 w-2 rounded-full"
                 style={{ backgroundColor: isLight ? "#6b7a56" : "#1e3f7a" }} />
             </span>
-            Available for work
+            Open to connect
           </span>
         </motion.div>
 
@@ -383,7 +383,7 @@ const StaticHeroReveal = ({ isLight, canvasRef, text, encryptOut }: StaticHeroRe
               <span className="relative inline-flex h-2 w-2 rounded-full"
                 style={{ backgroundColor: isLight ? "#6b7a56" : "#1e3f7a" }} />
             </span>
-            Available for work
+            Open to connect
           </span>
         </div>
 

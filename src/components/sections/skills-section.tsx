@@ -58,7 +58,7 @@ const certifications = [
   { name: "IT Specialist — Cybersecurity", issuer: "Certiport" },
   { name: "IT Specialist — HTML and CSS",  issuer: "Certiport" },
   { name: "IT Specialist — JavaScript",    issuer: "Certiport" },
-  { name: "Introduction to Sketching",     issuer: "Onshape" },
+  { name: "Introduction to Sketching",     issuer: "Onshape · Rutgers" },
 ];
 
 export const SkillsSection = () => {

@@ -150,7 +150,7 @@ export const ContactSection = () => {
             <div>
               <h3 className="mb-2 text-lg font-semibold" style={{ fontFamily: "var(--font-sub)", color: isLight ? "var(--navy)" : "#ffffff" }}>Get in touch</h3>
               <p className="text-neutral-400">
-                I&apos;m currently open to new opportunities. Whether you have a question or just want to say hi — I&apos;ll get back to you!
+                Whether it&apos;s about Tenzor, a project, or you just want to say hi, I&apos;ll get back to you!
               </p>
               <a href="mailto:taylor@tenzorllc.com" className="mt-4 inline-block transition-opacity hover:opacity-70"
                 style={{ color: "var(--navy)" }}>
@@ -185,10 +185,10 @@ export const ContactSection = () => {
                   <span className="absolute inline-flex h-full w-full animate-ping rounded-full opacity-75 bg-emerald-400" />
                   <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-500" />
                 </span>
-                <span className="text-sm font-medium" style={{ color: isLight ? "var(--navy)" : "#ffffff" }}>Available for work</span>
+                <span className="text-sm font-medium" style={{ color: isLight ? "var(--navy)" : "#ffffff" }}>Open to connect</span>
               </div>
               <p className="text-sm text-neutral-500">
-                Currently open to new opportunities. Response time is typically within 24 hours.
+                Happy to talk data, projects, or collaborations. Response time is typically within 24 hours.
               </p>
             </div>
           </motion.div>

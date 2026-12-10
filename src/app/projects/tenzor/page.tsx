@@ -58,7 +58,7 @@ export default function TenzorCaseStudy() {
               Prototype
             </span>
           </div>
-          <p className="text-neutral-400">Co-founder · Front-end &amp; UX Lead · Web + Mobile</p>
+          <p className="text-neutral-400">Co-Founder · Front-end &amp; UX Lead · Web + Mobile</p>
           <div className="relative mt-8 aspect-[16/9] overflow-hidden rounded-2xl">
             <Image src="/projects/tenzor/dashboard.png" alt="Tenzor POS mockup" fill className="object-cover" priority />
           </div>
