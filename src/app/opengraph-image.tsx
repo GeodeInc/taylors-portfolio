@@ -3,7 +3,7 @@ import { readFile } from "fs/promises";
 import path from "path";
 
 export const runtime = "nodejs";
-export const alt = "Taylor Houghtaling – Front-End Developer & Co-Founder";
+export const alt = "Taylor Houghtaling – Co-Founder of Tenzor LLC";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
@@ -86,7 +86,7 @@ export default async function OGImage() {
             letterSpacing: "0.5px",
           }}
         >
-          Front-End Developer & Co-Founder at Tenzor LLC
+          Co-Founder at Tenzor LLC · Computer Engineering at Rutgers
         </div>
 
         {/* Pill tags */}

@@ -32,8 +32,8 @@ export const viewport: Viewport = {
 };
 
 export const metadata: Metadata = {
-  title: "Taylor Houghtaling – Front-End Developer & Co-Founder",
-  description: "Portfolio of Taylor Houghtaling — Front-End Developer & Co-Founder of Tenzor LLC, specializing in React, Next.js, and polished UI/UX.",
+  title: "Taylor Houghtaling – Co-Founder of Tenzor LLC",
+  description: "Portfolio of Taylor Houghtaling — co-founder of Tenzor LLC, a B2B fitness-industry data company, and Computer Engineering student at Rutgers. Projects in React, Next.js and data tooling.",
   keywords: [
     "Taylor Houghtaling",
     "Taylor Houghtaling developer",
@@ -42,6 +42,8 @@ export const metadata: Metadata = {
     "React Developer",
     "Next.js",
     "UI/UX",
+    "data operations",
+    "Rutgers Computer Engineering",
     "Tenzor LLC",
     "web developer",
     "software engineer",
@@ -50,14 +52,14 @@ export const metadata: Metadata = {
   creator: "Taylor Houghtaling",
   openGraph: {
     type: "website",
-    title: "Taylor Houghtaling – Front-End Developer & Co-Founder",
-    description: "Portfolio of Taylor Houghtaling — Front-End Developer & Co-Founder of Tenzor LLC, specializing in React, Next.js, and polished UI/UX.",
+    title: "Taylor Houghtaling – Co-Founder of Tenzor LLC",
+    description: "Portfolio of Taylor Houghtaling — co-founder of Tenzor LLC, a B2B fitness-industry data company, and Computer Engineering student at Rutgers. Projects in React, Next.js and data tooling.",
     siteName: "Taylor Houghtaling",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Taylor Houghtaling – Front-End Developer & Co-Founder",
-    description: "Portfolio of Taylor Houghtaling — Front-End Developer & Co-Founder of Tenzor LLC, specializing in React, Next.js, and polished UI/UX.",
+    title: "Taylor Houghtaling – Co-Founder of Tenzor LLC",
+    description: "Portfolio of Taylor Houghtaling — co-founder of Tenzor LLC, a B2B fitness-industry data company, and Computer Engineering student at Rutgers. Projects in React, Next.js and data tooling.",
     creator: "@taylorhoughtaling",
   },
 };
