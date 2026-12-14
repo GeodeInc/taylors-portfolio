@@ -1,5 +1,5 @@
 "use client";
-import { motion, useInView, AnimatePresence } from "framer-motion";
+import { motion, useInView, useReducedMotion, AnimatePresence } from "framer-motion";
 import { useRef, useState, useEffect, useId } from "react";
 import { createPortal } from "react-dom";
 import { IconBrandGithub, IconBuildingStore, IconBrain, IconCube, IconX, IconChevronLeft, IconChevronRight, IconFlame } from "@tabler/icons-react";
@@ -153,28 +153,96 @@ export const ColorPaletteHeader = () => (
   </div>
 );
 
-export const HeatTransferHeader = () => (
-  <div className="relative flex h-full w-full overflow-hidden rounded-xl">
-    {/* Infrared base — FLIR iron palette, cold (top) → hot (bottom) */}
-    <div className="absolute inset-0" style={{
-      background: "linear-gradient(to bottom, #150a3e, #8b1a8b, #c0392b, #e07020, #f5c200)"
-    }} />
-    {/* Normal layer — real material colors: dark ambient → steel → aluminum → brass → copper */}
-    <motion.div
-      className="absolute inset-0"
-      style={{
-        background: "linear-gradient(to bottom, #1c1c1e, #3a3a3f, #71797e, #a88050, #b86030)"
-      }}
-      animate={{ opacity: [0, 1, 0] }}
-      transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }}
-    />
-    <div className="pointer-events-none absolute inset-0 flex items-end justify-start p-3">
-      <span className="rounded-md bg-black/50 px-2 py-0.5 text-[10px] font-mono text-white/60 backdrop-blur-sm">
-        230°F → 59°F
-      </span>
-    </div>
-  </div>
+const THERMAL_COLORMAP = ["#1d3fbf", "#1aa7d8", "#3fd0a0", "#f2d14b", "#f08a2a", "#d8361f"];
+const THERMAL_FINS = Array.from({ length: 7 }, (_, i) => 28 + i * 36);
+
+/** Heat-sink cross-section: base plate + fins (shared by the gray and thermal layers). */
+const HeatSink = ({ fill }: { fill: string }) => (
+  <g fill={fill}>
+    <rect x="14" y="128" width="272" height="34" rx="4" />
+    {THERMAL_FINS.map((x) => (
+      <rect key={x} x={x} y={22 + Math.abs(3 - (x - 28) / 36) * 6} width="16" height="110" rx="3" />
+    ))}
+    <rect x="110" y="162" width="80" height="14" rx="3" />
+  </g>
 );
+
+const SWEEP_CYCLE = 6.5; // seconds: sweep in → hold → sweep out → loop
+const SWEEP_EASE = [0.65, 0, 0.35, 1] as const;
+
+/** Looping thermal sweep: a cool→hot colormap wipes across a grayscale heat sink, holds, then wipes off. */
+export const HeatTransferHeader = () => {
+  const reduce = useReducedMotion();
+  const uid = useId().replace(/[^a-zA-Z0-9]/g, "");
+  const gray = `thermal-gray-${uid}`;
+  const heat = `thermal-heat-${uid}`;
+  const hot = `thermal-hot-${uid}`;
+  const svgProps = { viewBox: "0 0 300 190", preserveAspectRatio: "xMidYMid meet", className: "absolute inset-0 h-full w-full p-5" };
+
+  return (
+    <div className="relative flex h-full w-full overflow-hidden rounded-xl bg-[#0a0a0a]">
+      <svg {...svgProps} aria-hidden>
+        <defs>
+          <linearGradient id={gray} x1="0" y1="1" x2="0" y2="0">
+            <stop offset="0%" stopColor="#e5e5e5" />
+            <stop offset="45%" stopColor="#8a8a8a" />
+            <stop offset="100%" stopColor="#2e2e2e" />
+          </linearGradient>
+          <linearGradient id={heat} x1="0" y1="1" x2="0" y2="0">
+            {THERMAL_COLORMAP.slice().reverse().map((c, i) => (
+              <stop key={c} offset={`${(i / (THERMAL_COLORMAP.length - 1)) * 100}%`} stopColor={c} />
+            ))}
+          </linearGradient>
+          <radialGradient id={hot} cx="50%" cy="88%" r="45%">
+            <stop offset="0%" stopColor="#fff2b0" stopOpacity="0.7" />
+            <stop offset="100%" stopColor="#fff2b0" stopOpacity="0" />
+          </radialGradient>
+        </defs>
+        <HeatSink fill={`url(#${gray})`} />
+      </svg>
+
+      <motion.div
+        className="absolute inset-0"
+        style={{ clipPath: reduce ? "inset(0% 0% 0% 0%)" : "inset(0% 100% 0% 0%)" }}
+        animate={
+          reduce
+            ? undefined
+            : { clipPath: ["inset(0% 100% 0% 0%)", "inset(0% 0% 0% 0%)", "inset(0% 0% 0% 0%)", "inset(0% 0% 0% 100%)"] }
+        }
+        transition={{ duration: SWEEP_CYCLE, times: [0, 0.38, 0.62, 1], ease: [SWEEP_EASE, "linear", SWEEP_EASE], repeat: Infinity }}
+      >
+        <svg {...svgProps} aria-hidden>
+          <HeatSink fill={`url(#${heat})`} />
+          <HeatSink fill={`url(#${hot})`} />
+        </svg>
+      </motion.div>
+
+      {!reduce && (
+        <motion.span
+          aria-hidden
+          className="absolute inset-y-0 w-[3px] rounded-full"
+          style={{ background: "#f2cd72", boxShadow: "0 0 18px 6px rgba(242,205,114,0.55)" }}
+          animate={{
+            left: ["0%", "100%", "100%", "0%", "0%", "100%"],
+            opacity: [0, 1, 0, 0, 1, 0],
+          }}
+          transition={{
+            duration: SWEEP_CYCLE,
+            times: [0, 0.38, 0.39, 0.61, 0.62, 1],
+            ease: [SWEEP_EASE, "linear", "linear", "linear", SWEEP_EASE],
+            repeat: Infinity,
+          }}
+        />
+      )}
+
+      <div className="pointer-events-none absolute inset-0 flex items-end justify-start p-3">
+        <span className="rounded-md bg-black/50 px-2 py-0.5 text-[10px] font-mono text-white/60 backdrop-blur-sm">
+          230°F → 59°F
+        </span>
+      </div>
+    </div>
+  );
+};
 
 const projects = [
   {
